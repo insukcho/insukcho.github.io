@@ -33,6 +33,8 @@ jobs:
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: '3.3.4'
+          # Gemfile.lock의 Bundler 1.17은 Ruby 3.3에서 동작하지 않으므로 Ruby에 포함된 버전을 쓴다
+          bundler: default
           bundler-cache: true
 
       - run: npm ci

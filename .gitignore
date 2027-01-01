@@ -1,1 +1,8 @@
 /.idea/
+node_modules/
+vendor/
+test-results/
+playwright-report/
+_site/
+.sass-cache/
+.jekyll-metadata

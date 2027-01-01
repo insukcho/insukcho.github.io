@@ -1,0 +1,13 @@
+{
+  "name": "insukcho-github-io-tests",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && bundle install",
+    "start": "bundle exec jekyll serve --config _config.yml,tests/e2e/ghpages.yml",
+    "test": "playwright test",
+    "check:ac": "node tests/check-ac.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

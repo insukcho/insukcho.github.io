@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Architects+Daughter" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheets/stylesheet.css" media="screen">
+    <link rel="stylesheet" href="/stylesheets/insuk.css" media="screen">
+    <link rel="stylesheet" href="/stylesheets/blog.css" media="screen">
+    <link rel="stylesheet" href="/stylesheets/print.css" media="print">
+    <title>{{ page.title | default: page.name | escape }} | {{ site.title | escape }}</title>
+</head>
+
+<body>
+<header>
+    <div class="inner">
+        <h1>Build the RIGHT thing</h1>
+        <h2>The blog of Insuk (Chris) Cho</h2>
+    </div>
+</header>
+
+<div class="inner">
+    <nav class="tab-container">
+        <ul class="tab-list">
+            <li class="tab-item"><a href="/index.html">Profile</a></li>
+            <li class="tab-item active"><a href="/blog/">Blog Posts</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div id="content-wrapper">
+    <div class="inner clearfix">
+        <main id="main-content" class="blog-content">
+{{ content }}
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# GitHub Pages가 기본으로 적용하는 설정을 로컬 빌드에서 재현한다
+plugins:
+  - jekyll-default-layout
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+highlighter: rouge

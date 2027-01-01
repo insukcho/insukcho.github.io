@@ -16,6 +16,8 @@ npm run check:ac            # Every AC in intend/*/spec.md has a matching test
 
 There is no lint step. Node and Ruby are only for local preview and tests; GitHub Pages runs its own Jekyll build.
 
+CI (`.github/workflows/ci.yml`) runs `check:ac` and the tests on pull requests and on `master`. Deployment is separate and does not wait for CI.
+
 ## Architecture
 
 - **The profile page is not templated.** `index.html` has no front matter, so Jekyll copies it unchanged. Blog pages use `_layouts/blog.html` (page shell), which `_layouts/post.html` extends. The header and tabs are therefore duplicated in `index.html` and `_layouts/blog.html`: change both.

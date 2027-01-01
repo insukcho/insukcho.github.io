@@ -19,6 +19,10 @@ jobs:
     # Ruby 3.3.4를 제공하는 러너로 고정한다 (ubuntu-26.04에는 없음)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      # Gemfile.lock의 Bundler 1.17(macOS 기본 Ruby용)은 Ruby 3.3에서 동작하지 않는다.
+      # Ruby 3.3.4에 포함된 버전을 지정해 1.17로 자동 전환되지 않게 한다.
+      BUNDLER_VERSION: '2.5.11'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +37,6 @@ jobs:
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: '3.3.4'
-          # Gemfile.lock의 Bundler 1.17은 Ruby 3.3에서 동작하지 않으므로 Ruby에 포함된 버전을 쓴다
           bundler: default
           bundler-cache: true
 

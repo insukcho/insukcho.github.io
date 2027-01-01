@@ -32,7 +32,7 @@
 - GitHub Pages에 내장된 Jekyll을 쓴다. 서버, JavaScript 라이브러리, 별도 목록 파일이 필요 없다.
 - 인수 테스트는 GitHub Pages와 같은 Jekyll 3.10.0으로 빌드한 사이트를 Playwright로 확인한다. 테스트 글은 임시 폴더에만 넣어 `blog/`의 실제 글과 섞이지 않는다.
 - `title`이 없으면 본문의 첫 제목을 쓰고, `date`가 없는 글은 목록 맨 뒤에 둔다.
-- 참고용 샘플 글(`blog/a-old.md`, `blog/b-new.md`, `blog/c-middle.md`)은 사이트에 유지한다. (사이트 소유자 결정, 2027-01-01)
+- 참고용 샘플 글(`blog/a-old.md`, `blog/b-new.md`, `blog/c-middle.md`)은 사이트에 유지했다가, 회고 글 5개로 교체했다. (사이트 소유자 결정, 2027-01-01)
 
 ## 남은 일
 - 글에 `{{ }}` 또는 `{% %}`가 들어가면 Jekyll이 명령으로 해석하므로 `{% raw %}`와 `{% endraw %}`로 감싸야 한다.

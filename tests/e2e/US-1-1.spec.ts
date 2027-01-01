@@ -96,9 +96,9 @@ test.describe('글이 게시되어 있을 때', () => {
     await page.goto(`${site.url}/blog/`);
 
     await expect(page.getByRole('main').getByRole('listitem')).toHaveText([
-      /최신 글\s*2026-12-20/,
-      /서식이 있는 글\s*2026-06-10/,
-      /오래된 글\s*2026-01-05/,
+      /최신 글[\s\S]*Dec 20\. 2026/,
+      /서식이 있는 글[\s\S]*Jun 10\. 2026/,
+      /오래된 글[\s\S]*Jan 5\. 2026/,
     ]);
   });
 

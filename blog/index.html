@@ -16,6 +16,9 @@ blog/ 폴더의 md 파일을 모아 최신 글부터 보여준다.
   {%- endif -%}
 {%- endfor -%}
 {%- assign keys = keys | split: "," | sort | reverse -%}
+{%- comment -%} 이 목록보다 나중에 변환되는 글은 본문에 raw 태그가 남아 있어 요약에서 지운다 {%- endcomment -%}
+{%- assign raw_open = "{" | append: "% raw %" | append: "}" -%}
+{%- assign raw_close = "{" | append: "% endraw %" | append: "}" -%}
 <h2>Blog Posts</h2>
 {% if keys.size == 0 %}
 <p class="post-empty">아직 게시된 글이 없습니다</p>
@@ -23,10 +26,31 @@ blog/ 폴더의 md 파일을 모아 최신 글부터 보여준다.
 <ul class="post-list">
 {%- for key in keys -%}
   {%- assign i = key | split: "|" | last | plus: 0 -%}
-  {%- assign p = site.pages[i] %}
-    <li>
-        <a href="{{ p.url }}">{{ p.title | default: p.name | escape }}</a>
-        {% if p.date %}<span class="post-date">{{ p.date | date: "%Y-%m-%d" }}</span>{% endif %}
+  {%- assign p = site.pages[i] -%}
+  {%- comment -%} 요약: 제목, 코드, 목록은 빼고 본문의 문단(<p>)만 모은다 {%- endcomment -%}
+  {%- assign summary = "" -%}
+  {%- assign paragraphs = p.content | remove: raw_open | remove: raw_close | markdownify | split: "<p>" -%}
+  {%- for part in paragraphs offset: 1 -%}
+    {%- assign text = part | split: "</p>" | first | strip_html -%}
+    {%- assign summary = summary | append: " " | append: text -%}
+  {%- endfor -%}
+  {%- assign summary = summary | strip | truncatewords: 80 -%}
+  {%- comment -%} image는 글 파일 위치를 기준으로 찾는다. /로 시작하거나 전체 주소면 그대로 쓴다 {%- endcomment -%}
+  {%- assign image = p.image -%}
+  {%- if image -%}
+    {%- assign first_char = image | slice: 0 -%}
+    {%- unless first_char == "/" or image contains "://" -%}
+      {%- assign image = p.dir | append: image -%}
+    {%- endunless -%}
+  {%- endif %}
+    <li class="post-item">
+        <div class="post-text">
+            {% if p.category %}<p class="post-category"><span>{{ p.category | escape }}</span></p>{% endif %}
+            <a class="post-link" href="{{ p.url }}">{{ p.title | default: p.name | escape }}</a>
+            {% if summary != "" %}<p class="post-summary">{{ summary }}</p>{% endif %}
+            {% if p.date %}<p class="post-date">{{ p.date | date: "%b %-d. %Y" }}</p>{% endif %}
+        </div>
+        {% if image %}<a class="post-photo" href="{{ p.url }}" aria-hidden="true" tabindex="-1"><img src="{{ image | escape }}" alt=""></a>{% endif %}
     </li>
 {%- endfor %}
 </ul>

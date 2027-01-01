@@ -18,14 +18,75 @@
     list-style: none;
 }
 
-.post-list li {
-    padding: 12px 0;
+.post-item {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
     border-bottom: 1px solid #e0e0e0;
 }
 
-.post-list a {
+.post-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.post-category {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.post-category span {
+    color: #007bff; /* 활성 탭과 같은 색 */
+    border-bottom: 1px solid #007bff;
+}
+
+.post-link {
     display: block;
-    font-size: 18px;
+    font-size: 20px;
+    line-height: 1.4;
+    color: #333;
+    text-decoration: none;
+}
+
+/* 요약은 두 줄까지만 보여준다 */
+.post-summary {
+    display: -webkit-box;
+    margin: 4px 0 0;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 21px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.post-item .post-date {
+    margin: 16px 0 0;
+}
+
+.post-photo {
+    flex: none;
+}
+
+.post-photo img {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+@media only screen and (max-width: 767px) {
+    .post-item {
+        gap: 16px;
+    }
+
+    .post-photo img {
+        width: 80px;
+        height: 80px;
+    }
 }
 
 .post-date {

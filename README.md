@@ -2,6 +2,8 @@
 
 Personal profile and blog of Insuk (Chris) Cho, published with GitHub Pages.
 
+[![CI](https://github.com/insukcho/insukcho.github.io/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/insukcho/insukcho.github.io/actions/workflows/ci.yml)
+
 **Live site:** https://insukcho.github.io/
 
 ## Overview
@@ -72,9 +74,11 @@ npm run check:ac  # Check that every acceptance criterion has a test
 
 The tests build the site with the same Jekyll version as GitHub Pages and check it in Chrome using [Playwright](https://playwright.dev/). See [ADR 0001](docs/adr/0001-use-playwright-for-acceptance-tests.md) for the reasoning.
 
+GitHub Actions runs both commands on every pull request and on pushes to `master` (`.github/workflows/ci.yml`). Traces of failed tests are attached to the run.
+
 ## Deployment
 
-GitHub Pages publishes the `master` branch automatically after each push. Every Markdown file in `blog/` becomes public, including drafts.
+GitHub Pages publishes the `master` branch automatically after each push. Publishing does not wait for CI, so check that CI passes before merging. Every Markdown file in `blog/` becomes public, including drafts.
 
 ## Development workflow
 

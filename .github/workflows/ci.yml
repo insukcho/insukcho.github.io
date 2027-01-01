@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    name: Acceptance tests
+    # Ruby 3.3.4를 제공하는 러너로 고정한다 (ubuntu-26.04에는 없음)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Gemfile.lock의 Bundler 1.17(macOS 기본 Ruby용)은 Ruby 3.3에서 동작하지 않는다.
+      # Ruby 3.3.4에 포함된 버전을 지정해 1.17로 자동 전환되지 않게 한다.
+      BUNDLER_VERSION: '2.5.11'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      # GitHub Pages와 같은 Ruby 버전: https://pages.github.com/versions.json
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.3.4'
+          bundler: default
+          bundler-cache: true
+
+      - run: npm ci
+
+      - name: Check that every AC has a test
+        run: npm run check:ac
+
+      # 러너에 설치된 Chrome을 사용한다
+      - name: Run acceptance tests
+        run: npm test
+
+      - name: Upload failure traces
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

@@ -61,6 +61,10 @@ date: 2027-01-01
 Write the post in Markdown.
 ```
 
+- To show a category and a photo in the post list, add these optional lines under `date`:
+  - `category`: a short label, such as `category: Retrospective`.
+  - `image`: a photo path relative to the post, such as `image: images/photo.png`. It is cropped to a square.
+- The summary in the list comes from the first paragraphs of the post.
 - The file name becomes the URL: `/blog/my-first-post.html`. Use lowercase letters and hyphens.
 - Put images in `blog/images/` and reference them as `![Description](images/photo.png)`.
 - Wrap text containing `{{ }}` or `{% %}` in `{% raw %}` and `{% endraw %}`, because Jekyll treats it as template code.

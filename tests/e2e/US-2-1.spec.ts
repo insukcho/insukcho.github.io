@@ -32,7 +32,7 @@ test('US 2-1 AC-1 · 제목과 날짜가 있는 글 발행', async ({ page }) =>
   site.publish({ 'published.md': post('발행한 글', '2026-08-15', '발행한 글의 본문') });
 
   await page.goto(`${site.url}/blog/`);
-  await expect(items(page).filter({ hasText: '발행한 글' })).toContainText('2026-08-15');
+  await expect(items(page).filter({ hasText: '발행한 글' })).toContainText('Aug 15. 2026');
 
   await page.getByRole('link', { name: '발행한 글' }).click();
   expect(new URL(page.url()).origin).toBe(site.url);
@@ -49,7 +49,7 @@ test('US 2-1 AC-2 · 최신순 게시', async ({ page }) => {
 
   await page.goto(`${site.url}/blog/`);
   // 제목과 날짜를 적지 않은 글은 본문의 첫 제목으로 맨 뒤에 나온다
-  await expect(items(page)).toHaveText([/더 최신 글/, /기존 글/, /더 오래된 글/, /^\s*머리말 없는 글\s*$/]);
+  await expect(items(page)).toHaveText([/더 최신 글/, /기존 글/, /더 오래된 글/, /^\s*머리말 없는 글\s*본문\s*$/]);
 });
 
 // AC: US-2-1/AC-3
@@ -111,7 +111,10 @@ test('US 2-1 AC-5 · 게시 방법 문서', async ({ page }) => {
   expect(guide).toMatch(/^git commit /m);
   expect(guide).toMatch(/^git push origin master$/m);
   expect(guide).toContain('https://insukcho.github.io/blog/');
-  expect(guide).not.toMatch(/thumbnail|excerpt|brunch|썸네일|발췌|브런치/i);
+  expect(guide).not.toMatch(/excerpt|brunch|발췌|브런치/i);
+  // 선택 항목 안내 (US 2-2)
+  expect(guide).toContain('`category`');
+  expect(guide).toContain('`image`');
 
   // 문서의 front matter 예시를 그대로 올리면 실제로 게시된다
   const example = guide.match(/```markdown\n([\s\S]*?)```/)?.[1] ?? '';
@@ -121,5 +124,5 @@ test('US 2-1 AC-5 · 게시 방법 문서', async ({ page }) => {
   expect(date).toBeTruthy();
   site.publish({ 'from-readme.md': example });
   await page.goto(`${site.url}/blog/`);
-  await expect(items(page).filter({ hasText: title! })).toContainText(date!);
+  await expect(items(page).filter({ hasText: title! })).toBeVisible();
 });

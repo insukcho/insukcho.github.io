@@ -5,7 +5,19 @@ title: Build the right thing
 exclude:
   - intend
   - README.md
+  - CLAUDE.md
   - params.json
+  - docs
+  - tests
+  - test-results
+  - playwright-report
+  - playwright.config.ts
+  - package.json
+  - package-lock.json
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - vendor
 
 # blog/ 폴더의 md 파일은 모두 글 레이아웃으로 보여준다
 defaults:

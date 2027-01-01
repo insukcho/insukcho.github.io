@@ -107,3 +107,21 @@ test('US 2-2 AC-5 · 작은 화면에서 보기', async ({ page }) => {
   expect(summary.width).toBeGreaterThan(photo.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+// 버그: 배포 직후 브라우저에 캐시된 예전 CSS가 새 목록에 적용되어 사진이 글 아래로 내려갔다
+test('US 2-2 · 다시 배포하면 CSS를 새로 받는다', async ({ page }) => {
+  const stylesheets = async () => {
+    await page.goto(`${site.url}/blog/`);
+    return page
+      .locator('link[rel="stylesheet"][href^="/"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  };
+  const before = await stylesheets();
+  site.publish({});
+  const after = await stylesheets();
+
+  expect(before.length).toBeGreaterThan(0);
+  // 파일은 같고 주소만 달라져야 브라우저가 캐시를 쓰지 않는다
+  expect(after.map((href) => href.split('?')[0])).toEqual(before.map((href) => href.split('?')[0]));
+  for (const href of after) expect(before).not.toContain(href);
+});

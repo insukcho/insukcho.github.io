@@ -1,3 +1,90 @@
-# Personal profile page: https://insukcho.github.io/
+# insukcho.github.io
 
-Customizing archtecutre theme from Github page only changing html, css and javascript without handling markup script
+Personal profile and blog of Insuk (Chris) Cho, published with GitHub Pages.
+
+**Live site:** https://insukcho.github.io/
+
+## Overview
+
+- **Profile:** a static HTML page (`index.html`) with publications, skills, projects, patents and talks.
+- **Blog:** Markdown files in `blog/`, rendered and listed automatically, newest first.
+
+The site is built by the Jekyll version bundled with GitHub Pages. It needs no server code or client-side framework. The design is based on the GitHub Pages "Architect" theme, with customized HTML and CSS.
+
+## Project structure
+
+```text
+.
+├── index.html          # Profile page
+├── blog/               # Blog posts (*.md) and the post list (index.html)
+├── _layouts/           # Blog page templates
+├── _config.yml         # Jekyll configuration
+├── stylesheets/        # CSS
+├── javascripts/        # JavaScript
+├── images/             # Images
+├── intend/             # Feature intents, specs and plans
+├── docs/adr/           # Architecture decision records
+└── tests/              # Acceptance tests
+```
+
+`intend/`, `docs/` and `tests/` are excluded from the published site.
+
+## Getting started
+
+These tools are needed only for local preview and testing:
+
+- Node.js 20 or later
+- Ruby with Bundler (tested with Ruby 2.6)
+- Google Chrome (for the tests)
+
+```bash
+git clone https://github.com/insukcho/insukcho.github.io.git
+cd insukcho.github.io
+npm run setup
+npm start
+```
+
+Open http://127.0.0.1:4000/. Pages are rebuilt when files change; restart the command after editing `_config.yml`.
+
+## Writing a blog post
+
+Add a Markdown file to `blog/`, such as `blog/my-first-post.md`:
+
+```markdown
+---
+title: My first post
+date: 2027-01-01
+---
+
+Write the post in Markdown.
+```
+
+- The file name becomes the URL: `/blog/my-first-post.html`. Use lowercase letters and hyphens.
+- Put images in `blog/images/` and reference them as `![Description](images/photo.png)`.
+- Wrap text containing `{{ }}` or `{% %}` in `{% raw %}` and `{% endraw %}`, because Jekyll treats it as template code.
+
+## Testing
+
+```bash
+npm test          # Run the acceptance tests
+npm run check:ac  # Check that every acceptance criterion has a test
+```
+
+The tests build the site with the same Jekyll version as GitHub Pages and check it in Chrome using [Playwright](https://playwright.dev/). See [ADR 0001](docs/adr/0001-use-playwright-for-acceptance-tests.md) for the reasoning.
+
+## Deployment
+
+GitHub Pages publishes the `master` branch automatically after each push. Every Markdown file in `blog/` becomes public, including drafts.
+
+## Development workflow
+
+1. Copy `intend/_template/` to `intend/[US n-m] <title>/`.
+2. Describe the problem in `intent.md` and the acceptance criteria in `spec.md`.
+3. Once the spec is approved, break the work down in `plan.md`.
+4. Write a test for each criterion, marked `// AC: US-n-m/AC-k`, and run it to confirm that it fails.
+5. Only then implement the feature until all tests pass, and refactor. Test-driven development is required for all features and bug fixes.
+6. Record significant technical decisions in `docs/adr/`.
+
+## Contact
+
+Insuk (Chris) Cho: [LinkedIn](https://kr.linkedin.com/in/insukcho) · [GitHub](https://github.com/insukcho)

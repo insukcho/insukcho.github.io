@@ -50,7 +50,7 @@ Open http://127.0.0.1:4000/. Pages are rebuilt when files change; restart the co
 
 ## Writing a blog post
 
-Add a Markdown file to `blog/`, such as `blog/my-first-post.md`:
+**1. Write.** Add a Markdown file to `blog/`, such as `blog/my-first-post.md`, with a `title` and a `date` at the top:
 
 ```markdown
 ---
@@ -64,6 +64,20 @@ Write the post in Markdown.
 - The file name becomes the URL: `/blog/my-first-post.html`. Use lowercase letters and hyphens.
 - Put images in `blog/images/` and reference them as `![Description](images/photo.png)`.
 - Wrap text containing `{{ }}` or `{% %}` in `{% raw %}` and `{% endraw %}`, because Jekyll treats it as template code.
+
+**2. Preview (optional).** Run `npm start` and open http://127.0.0.1:4000/blog/.
+
+**3. Publish.** Commit the file on `master` and push it:
+
+```bash
+git add blog/my-first-post.md
+git commit -m "Add my first post"
+git push origin master
+```
+
+If the post has images, add them in the same commit (`git add blog/images/`).
+
+**4. Check.** GitHub Pages usually finishes within a few minutes. The post then appears at https://insukcho.github.io/blog/, sorted by date. There is no list to update by hand.
 
 ## Testing
 

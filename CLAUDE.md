@@ -10,7 +10,7 @@ Personal profile site and Markdown blog, published by GitHub Pages from the `mas
 npm run setup               # npm install + bundle install (gems go to vendor/bundle)
 npm start                   # Preview at http://127.0.0.1:4000/ (restart after editing _config.yml)
 npm test                    # Acceptance tests (Playwright, installed Chrome)
-npm test -- -g "AC-3"       # A single test, by title
+npm test -- US-1-1 -g AC-3  # A single test: story file, then title
 npm run check:ac            # Every AC in intend/*/spec.md has a matching test
 ```
 

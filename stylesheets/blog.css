@@ -1,0 +1,49 @@
+/* 블로그 목록과 글 화면 */
+.blog-content {
+    font-family: 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    overflow-wrap: break-word;
+}
+
+#main-content.blog-content h1,
+#main-content.blog-content h2,
+#main-content.blog-content h3,
+#main-content.blog-content h4,
+#main-content.blog-content h5,
+#main-content.blog-content h6 {
+    font-family: 'Architects Daughter', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+}
+
+.post-list {
+    padding: 0;
+    list-style: none;
+}
+
+.post-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.post-list a {
+    display: block;
+    font-size: 18px;
+}
+
+.post-date {
+    font-size: 13px;
+    color: #666;
+}
+
+#main-content .post-title {
+    margin-bottom: 0.2em;
+    line-height: 1.3;
+}
+
+.blog-content table {
+    display: block;
+    overflow-x: auto;
+}
+
+.blog-content th,
+.blog-content td {
+    padding: 6px 12px;
+}

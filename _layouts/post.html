@@ -1,0 +1,12 @@
+---
+layout: blog
+---
+{%- comment -%} 본문 첫 제목이 글 제목과 같으면 제목을 두 번 보여주지 않는다 {%- endcomment -%}
+{%- assign title = page.title | default: page.name | escape -%}
+{%- assign first_heading = content | split: "</h1>" | first | strip_html | strip -%}
+<p class="post-back"><a href="/blog/">&larr; 글 목록</a></p>
+<article>
+    {% if first_heading != title %}<h1 class="post-title">{{ title }}</h1>{% endif %}
+    {% if page.date %}<p class="post-date">{{ page.date | date: "%Y-%m-%d" }}</p>{% endif %}
+    {{ content }}
+</article>

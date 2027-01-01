@@ -1,0 +1,33 @@
+---
+layout: blog
+title: Blog Posts
+---
+{%- comment -%}
+blog/ 폴더의 md 파일을 모아 최신 글부터 보여준다.
+날짜 형식이 섞여도 정렬되도록 "날짜|순번" 문자열로 바꿔 정렬하고, 날짜가 없는 글은 맨 뒤에 둔다.
+{%- endcomment -%}
+{%- assign keys = "" -%}
+{%- for p in site.pages -%}
+  {%- assign dir = p.path | slice: 0, 5 -%}
+  {%- assign ext = p.path | split: "." | last | downcase -%}
+  {%- if dir == "blog/" and ext == "md" -%}
+    {%- assign day = p.date | date: "%Y-%m-%d %H:%M" | default: "0000-00-00 00:00" -%}
+    {%- assign keys = keys | append: day | append: "|" | append: forloop.index0 | append: "," -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign keys = keys | split: "," | sort | reverse -%}
+<h2>Blog Posts</h2>
+{% if keys.size == 0 %}
+<p class="post-empty">아직 게시된 글이 없습니다</p>
+{% else %}
+<ul class="post-list">
+{%- for key in keys -%}
+  {%- assign i = key | split: "|" | last | plus: 0 -%}
+  {%- assign p = site.pages[i] %}
+    <li>
+        <a href="{{ p.url }}">{{ p.title | default: p.name | escape }}</a>
+        {% if p.date %}<span class="post-date">{{ p.date | date: "%Y-%m-%d" }}</span>{% endif %}
+    </li>
+{%- endfor %}
+</ul>
+{% endif %}

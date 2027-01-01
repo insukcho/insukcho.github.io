@@ -3,11 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- comment -%} 배포할 때마다 CSS 주소를 바꿔, 브라우저에 캐시된 예전 CSS가 쓰이지 않게 한다 {%- endcomment -%}
+    {%- assign build = site.time | date: "%s%L" %}
     <link href="https://fonts.googleapis.com/css?family=Architects+Daughter" rel="stylesheet">
-    <link rel="stylesheet" href="/stylesheets/stylesheet.css" media="screen">
-    <link rel="stylesheet" href="/stylesheets/insuk.css" media="screen">
-    <link rel="stylesheet" href="/stylesheets/blog.css" media="screen">
-    <link rel="stylesheet" href="/stylesheets/print.css" media="print">
+    <link rel="stylesheet" href="/stylesheets/stylesheet.css?v={{ build }}" media="screen">
+    <link rel="stylesheet" href="/stylesheets/insuk.css?v={{ build }}" media="screen">
+    <link rel="stylesheet" href="/stylesheets/blog.css?v={{ build }}" media="screen">
+    <link rel="stylesheet" href="/stylesheets/print.css?v={{ build }}" media="print">
     <title>{{ page.title | default: page.name | escape }} | {{ site.title | escape }}</title>
 </head>
 
